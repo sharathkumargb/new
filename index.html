@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46"><meta name="description" content="A smart medicine expiry and reminder dashboard.">
+  <title>MediSure — Medicine Expiry Manager</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">✚</span><span>Medi<span>Sure</span><small>SMART MEDICINE CARE</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="dashboard"><span>▦</span> Overview</button>
+    <button class="nav-item" data-view="inventory"><span>▤</span> Medicine cabinet</button>
+    <button class="nav-item" data-view="reminders"><span>◷</span> Reminders <b id="sideReminderCount">0</b></button>
+    <div class="side-label tools-label">TOOLS</div>
+    <button class="nav-item" id="openScanner"><span>▣</span> Scan medicine</button>
+    <button class="nav-item" data-view="settings"><span>⚙</span> Preferences</button>
+    <div class="sidebar-bottom"><div class="shield">✓</div><strong>Your health, in focus.</strong><p>Your medicine data stays on this device.</p><span class="privacy-pill">● PRIVATE & SECURE</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow" id="todayLabel">YOUR HEALTH DASHBOARD</div><h1 id="pageTitle">Good day<span class="period">.</span></h1></div>
+      <div class="top-actions"><span class="local-badge"><i></i> Local storage active</span><button class="icon-btn" id="enableNotifications" title="Enable notifications">♧</button><button class="avatar">MS</button></div>
+    </header>
+
+    <section class="view active" id="dashboardView">
+      <div class="welcome-card"><div class="welcome-copy"><span class="welcome-tag">MEDICINE SAFETY, SIMPLIFIED</span><h2>Stay ahead of<br>every expiry date.</h2><p>Keep your medicine cabinet organised and get a timely heads-up before anything expires.</p><div class="welcome-actions"><button class="btn btn-white" id="addFirstMedicine">＋ Add medicine</button><button class="text-btn" id="scanFromHero">Scan a pack <span>↗</span></button></div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="med-box"><div class="med-cross">✚</div><div class="med-line"></div><div class="med-line short"></div><span>CARE<br>EVERY DAY</span></div><div class="floating-chip chip-top">✓ Expiry tracked</div><div class="floating-chip chip-bottom">◷ Timely reminders</div></div></div>
+
+      <div class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Your medicine overview</h2></div><button class="subtle-btn" id="viewAll">View cabinet <span>→</span></button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total medicines</span><span class="stat-icon blue">▤</span></div><strong id="totalCount">0</strong><small>In your medicine cabinet</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Expiring soon</span><span class="stat-icon amber">◷</span></div><strong id="soonCount">0</strong><small>Within the next 30 days</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Already expired</span><span class="stat-icon red">!</span></div><strong id="expiredCount">0</strong><small>Check these medicines</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Safe for now</span><span class="stat-icon green">✓</span></div><strong id="safeCount">0</strong><small>More than 30 days left</small></article>
+      </div>
+      <div class="content-grid"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">NEEDS YOUR ATTENTION</span><h3>Expiry watchlist</h3></div><span class="live-dot">● LIVE</span></div><div id="watchlist" class="medicine-list"><div class="empty-state"><div>✚</div><strong>Your cabinet is looking clear</strong><p>Add a medicine to start tracking expiry dates.</p></div></div></section>
+      <section class="panel quick-panel"><span class="eyebrow">QUICK ACTIONS</span><h3>Make it effortless.</h3><button class="quick-action" id="quickAdd"><span class="quick-icon blue">＋</span><span><b>Add medicine manually</b><small>Enter details in seconds</small></span><span class="arrow">→</span></button><button class="quick-action" id="quickScan"><span class="quick-icon purple">▣</span><span><b>Scan a medicine pack</b><small>Use camera and text recognition</small></span><span class="arrow">→</span></button><button class="quick-action" id="quickExport"><span class="quick-icon green">↓</span><span><b>Export your cabinet</b><small>Download a backup CSV</small></span><span class="arrow">→</span></button><div class="tip-box"><span>✦</span><p><b>Good to know</b><br>Always verify the expiry date printed on the pack. Camera text recognition can make mistakes.</p></div></section></div>
+    </section>
+
+    <section class="view" id="inventoryView"><div class="section-heading"><div><span class="eyebrow">YOUR PERSONAL INVENTORY</span><h2>Medicine cabinet</h2><p class="section-desc">A clear view of everything you’re tracking.</p></div><button class="btn btn-primary" id="inventoryAdd">＋ Add medicine</button></div><div class="toolbar"><input id="searchInput" placeholder="⌕  Search medicines..." aria-label="Search medicines"><select id="filterSelect"><option value="all">All medicines</option><option value="soon">Expiring soon</option><option value="expired">Expired</option><option value="safe">Safe</option></select></div><div id="inventoryList" class="inventory-grid"></div></section>
+
+    <section class="view" id="remindersView"><div class="section-heading"><div><span class="eyebrow">NEVER MISS A DATE</span><h2>Reminder centre</h2><p class="section-desc">Medicines approaching their expiry date.</p></div><button class="btn btn-primary" id="reminderSettings">⚙ Reminder settings</button></div><div class="reminder-banner"><span>♬</span><div><b>Sound alerts & browser notifications</b><p>Allow notifications in your browser and keep this app open for timely on-device alerts.</p></div><button class="btn btn-white" id="reminderEnable">Enable alerts</button></div><div id="reminderList" class="reminder-list"></div></section>
+
+    <section class="view" id="settingsView"><div class="section-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Preferences</h2><p class="section-desc">Control how MediSure keeps you informed.</p></div></div><div class="panel settings-panel"><div class="setting-row"><div><b>Expiry reminder window</b><p>Show medicines that expire within this many days.</p></div><select id="reminderDays"><option value="7">7 days</option><option value="15">15 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></div><div class="setting-row"><div><b>Sound alerts</b><p>Play a gentle sound when a reminder is due while the app is open.</p></div><label class="switch"><input type="checkbox" id="soundToggle" checked><span></span></label></div><div class="setting-row"><div><b>Browser notifications</b><p>Allow this browser to show reminder notifications.</p></div><button class="btn btn-outline" id="settingsNotify">Enable</button></div><div class="setting-row"><div><b>Export medicine data</b><p>Keep a CSV backup of your medicine cabinet.</p></div><button class="btn btn-outline" id="settingsExport">Download CSV ↓</button></div><div class="setting-row danger-row"><div><b>Clear all medicine data</b><p>This permanently removes the medicines saved in this browser.</p></div><button class="btn btn-danger" id="clearData">Clear data</button></div></div><div class="notice"><b>Privacy note</b><p>Your medicine records are stored locally in this browser using localStorage. This demo does not upload your medical information to a server.</p></div></section>
+
+    <footer>© 2026 MediSure <span>Built for safer medicine management</span><span>Not a substitute for professional medical advice.</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="medicineModal"><div class="modal"><button class="close-modal" data-close="medicineModal">×</button><span class="eyebrow">MEDICINE DETAILS</span><h2 id="modalTitle">Add a medicine</h2><p class="modal-desc">Enter the details exactly as printed on the package.</p><form id="medicineForm"><input type="hidden" id="medicineId"><label>Medicine name <input id="medName" required maxlength="80" placeholder="e.g. Paracetamol 500 mg"></label><div class="form-row"><label>Expiry date <input id="medExpiry" type="date" required></label><label>Quantity <input id="medQty" type="number" min="1" value="1"></label></div><div class="form-row"><label>Batch / lot number <input id="medBatch" placeholder="Optional"></label><label>Category <select id="medCategory"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Cream / Ointment</option><option>Drops</option><option>Other</option></select></label></div><label>Notes <textarea id="medNotes" rows="2" placeholder="Optional notes"></textarea></label><div class="form-actions"><button type="button" class="btn btn-outline" data-close="medicineModal">Cancel</button><button type="submit" class="btn btn-primary">Save medicine</button></div></form></div></div>
+
+<div class="modal-backdrop" id="scannerModal"><div class="modal scanner-modal"><button class="close-modal" data-close="scannerModal">×</button><span class="eyebrow">SMART CAMERA SCAN</span><h2>Scan your medicine pack</h2><p class="modal-desc">Capture the label to help read the medicine name and expiry date.</p><div class="camera-frame"><video id="cameraVideo" autoplay playsinline muted></video><div class="scan-frame"><i></i></div><div class="camera-placeholder" id="cameraPlaceholder"><span>▣</span><b>Camera preview</b><small>Allow camera access to begin scanning</small></div></div><div class="scan-actions"><button class="btn btn-outline" id="startCamera">Start camera</button><button class="btn btn-primary" id="captureScan" disabled>◎ Capture & read</button><label class="btn btn-outline upload-label">Upload photo<input type="file" id="imageUpload" accept="image/*" capture="environment" hidden></label></div><div class="scan-status" id="scanStatus">Tip: Use bright light and keep the expiry text in focus.</div><div class="scan-result" id="scanResult"></div><div class="barcode-note">Barcode scanning is supported on compatible browsers. Most medicine barcodes do not contain expiry dates, so always check the printed pack.</div></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="app.js"></script>
+</body></html>
